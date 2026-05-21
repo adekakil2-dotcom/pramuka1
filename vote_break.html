@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sistem Voting OSIS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="css/styles.css" rel="stylesheet"/>
+    <style type="text/css">
+        /* Gaya untuk halaman Terima Kasih */
+        .thank-you-page {
+            min-height: 80vh; 
+        }
+
+        /* --- FITUR KEAMANAN TPS BARU --- */
+        /* Kelas ini akan diterapkan ke <body> saat cooldown untuk mengunci input */
+        .disable-input {
+            pointer-events: none; /* Mencegah semua interaksi mouse/sentuh */
+            user-select: none; /* Mencegah pemilihan teks */
+        }
+    </style>
+
+  </head>
+  <body>
+
+    <audio id="notifikasiSuara" src="assets/Audio/ding-dong-81717.mp3" preload="auto"></audio> 
+    <section id="voting-section">
+        <div class="container py-5">
+            <h2 class="page-section-heading text-center text-uppercase text-secondary text-dark mb-5">Pilih Kandidat</h2>
+            
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+
+                <div class="col">
+                    <div class="card h-100 border border-dark">
+                        <img 
+                            id="calon-01" 
+                            src="assets/img/calon1.png"
+                            class="card-img-top clickable-img" 
+                            alt="Calon 01"
+                            onclick="pilihKandidat('OFFLINE', 1)"> 
+                        <div class="card-body">
+                            <h1 class="text-center display-1 fw-bold text-primary">01</h1>
+                            <p class="card-title text-center">Anies & Amin</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100 border border-dark">
+                        <img 
+                            id="calon-02" 
+                            src="assets/img/calon2.png"
+                            class="card-img-top clickable-img" 
+                            alt="Calon 02"
+                            onclick="pilihKandidat('OFFLINE', 2)">
+                        <div class="card-body">
+                             <h1 class="text-center display-1 fw-bold text-success">02</h1>
+                            <p class="card-title text-center">Prabowo & Gibran</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100 border border-dark">
+                        <img 
+                            id="calon-03" 
+                            src="assets/img/calon3.png"
+                            class="card-img-top clickable-img" 
+                            alt="Calon 03"
+                            onclick="pilihKandidat('OFFLINE', 3)">
+                        <div class="card-body">
+                             <h1 class="text-center display-1 fw-bold text-danger">03</h1>
+                            <p class="card-title text-center">Ganjar & Mahfudz</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="thankyou-section" class="d-none thank-you-page d-flex align-items-center justify-content-center">
+        <div class="text-center">
+            <h1 class="display-3 text-success mb-4">🎉 Terima Kasih Sudah Memilih!</h1>
+            <p class="lead">Anda telah memilih kandidat calon osis ini.</p>
+            <p class="text-muted mt-5">Halaman akan kembali ke voting dalam <span id="countdown-timer" class="fw-bold">30</span> detik.</p>
+        </div>
+    </section>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    
+    <script>
+        // Variabel untuk mencegah klik ganda selama proses berlangsung
+        let isVotingProcessActive = false;
+        
+        // --- FITUR AUDIO BARU ---
+        let audioBel;
+        // Dapatkan elemen audio setelah seluruh dokumen HTML dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            audioBel = document.getElementById('notifikasiSuara');
+        });
+
+        // --- FITUR KEAMANAN: Menonaktifkan Klik Kanan ---
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault(); 
+        });
+
+        // FUNGSI AJAX SIMULASI
+        async function kirimPilihanToServer(nomor, nama) {
+            //proses insert data ke database (nama=OFFLINE)
+            prompt("Masukkan Nama Pemilih:", nomor);
+            console.log(`Pilihan Terkirim: Nomor ${nomor}, Nama: ${nama}`);
+            return true; 
+        }
+
+        // 1. Fungsi Utama untuk Memilih Kandidat
+        async function pilihKandidat(nama, nomor) {
+            if (isVotingProcessActive) {
+                return;
+            }
+            
+            isVotingProcessActive = true; 
+
+            // Kirim data (simulasi)
+            await kirimPilihanToServer(nomor, nama);
+            
+            audioBel.play().catch(e => console.error("Gagal memutar suara bel:", e));
+
+            // Ubah Tampilan ke Halaman Terima Kasih
+            tampilkanHalamanTerimaKasih();
+        }
+
+
+        // 2. Fungsi untuk Mengubah Tampilan dan Memulai Cooldown
+        function tampilkanHalamanTerimaKasih() {
+            document.getElementById('voting-section').classList.add('d-none');
+            document.getElementById('thankyou-section').classList.remove('d-none');
+
+            // KUNCI MOUSE
+            document.body.classList.add('disable-input');
+
+            // Mulai Cooldown 30 detik
+            mulaiCooldown(5);
+        }
+
+
+        // 3. Fungsi Cooldown
+        function mulaiCooldown(detik) {
+            let sisaWaktu = detik;
+            const timerElement = document.getElementById('countdown-timer');
+            timerElement.textContent = sisaWaktu;
+
+            const interval = setInterval(() => {
+                sisaWaktu--;
+                timerElement.textContent = sisaWaktu;
+
+                if (sisaWaktu <= 0) {
+                    clearInterval(interval); 
+
+                    
+                   
+                    // 2. BUKA KUNCI MOUSE
+                    document.body.classList.remove('disable-input');
+                    
+                    // 3. Tampilkan kembali halaman voting
+                    document.getElementById('voting-section').classList.remove('d-none');
+                    document.getElementById('thankyou-section').classList.add('d-none');
+                    
+                    // 4. Reset status agar siap untuk pemilih berikutnya
+                    isVotingProcessActive = false; 
+                }
+            }, 1000); 
+        }
+    </script>
+  </body>
+</html>

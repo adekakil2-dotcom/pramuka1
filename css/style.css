@@ -1,0 +1,6 @@
+body{font-family: Arial,Helvetica,sans-serif;background:#f6f7fb;color:#222;padding:20px}
+.container{max-width:900px;margin:0 auto;background:#fff;padding:20px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.results{width:100%;border-collapse:collapse;margin-top:10px}
+.results th, .results td{padding:8px;border-bottom:1px solid #eee;text-align:left}
+.results th{background:#fafafa}
+.note{color:#666;font-size:0.9em;margin-top:12px}

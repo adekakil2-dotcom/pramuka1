@@ -1,0 +1,165 @@
+/* Custom styles to enhance Bootstrap */
+body {
+  /* Font family dan background akan di-override oleh inline style di results.php */
+  /* font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; */
+  /* background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); */
+
+  .logo {      /* Sesuaikan ukuran logo */
+  width: auto;
+  object-fit: contain;
+  user-select: none;
+  /*filter: brightness(0) invert(1); /* Opsional: buat logo putih untuk tema gelap */
+}
+
+.header-with-logos h1 {
+  color: #c49e78;     /* Warna cokelat hangat sesuai tema */
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin: 0px 140px 0px;
+}
+
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1000px; /* Slightly wider for better chart space */
+}
+
+.card {
+  /* Gaya card akan di-override oleh inline style di results.php */
+  /* border: none; */
+  /* border-radius: 15px; */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  /* box-shadow akan di-override oleh inline style di results.php */
+  /* box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important; */
+}
+
+.table th {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85em;
+  letter-spacing: 0.5px;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+.badge {
+  font-size: 0.85em;
+}
+
+.chart-container {
+  position: relative;
+  height: 500px; /* Tinggi lebih besar untuk ruang label angka di atas */
+  width: 100%;
+  overflow: visible; /* Pastikan tidak ada clipping pada label */
+  /* Background dan border akan di-override oleh inline style di results.php */
+}
+
+/* Legend Styles */
+.legend-container {
+  padding: 0 15px;
+}
+
+.legend-item {
+  transition: transform 0.2s ease;
+  cursor: pointer;
+}
+
+.legend-item:hover {
+  transform: scale(1.05);
+}
+
+.legend-item .candidate-image img {
+  transition: box-shadow 0.2s ease;
+  /* Border dan shadow akan di-override oleh inline style di results.php */
+}
+
+.legend-item:hover .candidate-image img {
+  /* box-shadow akan di-override oleh inline style di results.php */
+  /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); */
+}
+
+.candidate-name {
+  font-size: 0.9em;
+  /* color akan di-override oleh inline style di results.php */
+  /* color: #333; */
+  margin-bottom: 4px;
+  /* Hapus max-width agar text-center bekerja optimal */
+  /* max-width: 100px; */ 
+  white-space: normal; /* Izinkan teks wrap jika terlalu panjang */
+}
+
+.color-indicator {
+  transition: transform 0.2s ease;
+  /* Border dan shadow akan di-override oleh inline style di results.php */
+}
+
+.legend-item:hover .color-indicator {
+  transform: scale(1.1);
+}
+
+/* Fade-in animation for cards */
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .chart-container {
+    height: 400px; /* Tinggi lebih kecil di mobile tapi cukup untuk label */
+  }
+  
+  .card-header h5 {
+    font-size: 1.1em;
+  }
+  
+  .table {
+    font-size: 0.9em;
+  }
+
+  .legend-container h6 {
+    font-size: 1em;
+  }
+  
+  .legend-item {
+    max-width: 120px !important;
+  }
+  
+  .candidate-name {
+    font-size: 0.85em;
+  }
+}
+
+@media (max-width: 576px) {
+  .container {
+    padding: 0 15px;
+  }
+  
+  h1 {
+    font-size: 1.8em;
+  }
+  
+  .row.g-3 > .col-auto {
+    flex: 0 0 100%; /* Stack full width on very small screens */
+    max-width: 100%; /* Pastikan mengambil lebar penuh */
+  }
+}
+
+
